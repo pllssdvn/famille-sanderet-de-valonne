@@ -387,7 +387,7 @@ details.papiers p{margin:8px 0 0}
 .lignee h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.5vw,44px);text-align:center;margin:0 0 4px}
 .lignee ol{list-style:none;margin:0 auto;padding:6px 4px 16px;display:flex;width:max-content;max-width:100%;gap:0;overflow-x:auto;scroll-snap-type:x proximity}
 .lignee li{display:flex;align-items:center;flex:none;scroll-snap-align:start}
-.lignee button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:9px 10px;width:116px;text-align:left;cursor:pointer;display:grid;gap:2px;height:100%}
+.lignee button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:9px 9px;width:108px;text-align:left;cursor:pointer;display:grid;gap:2px;height:100%}
 .lignee button:hover{border-color:var(--accent)}
 .lignee .g{font-family:var(--display);font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.1em}
 .lignee b{font-family:var(--display);font-size:18px;line-height:1.1}
@@ -408,7 +408,7 @@ details.papiers p{margin:8px 0 0}
 .lexique dl div{break-inside:avoid;margin:0 0 14px}
 .lexique dt{font-family:var(--display);font-size:21px;font-weight:600;color:var(--accent)}
 .lexique dd{margin:0;font-size:16px;line-height:1.5}
-.card .ep{display:block;font-size:12.5px;font-style:italic;color:var(--accent);margin-top:2px}
+.card .surn{display:block;font-size:12.5px;font-style:italic;color:var(--accent);margin-top:2px}
 .treebar{flex-wrap:wrap}
 .treebar .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
 .treebar .seg button{border:0;border-radius:0;width:auto;padding:0 14px;font-size:14px;height:32px}
@@ -532,6 +532,14 @@ figure.maps{max-width:min(980px,100%)}
 .reg td:first-child{white-space:nowrap;color:var(--accent);font-weight:600}
 @media print{.registre{break-before:page}}
 
+/* ===== finition ===== */
+html,body{overflow-x:clip}
+.nw{white-space:nowrap}
+.drawer .dx{position:sticky;top:0;z-index:2;display:block;margin:0 0 12px auto;border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--soft);cursor:pointer}
+.drawer .set input{accent-color:var(--accent)}
+.login input[type=checkbox],#login input[type=checkbox]{accent-color:#a8873a}
+@media (max-width:700px){.mapp{overflow-x:auto;-webkit-overflow-scrolling:touch}.mapsvg{min-width:620px}.mapsvg.fr{min-width:520px}figure.maps figcaption::after{content:" Faites glisser la carte pour la parcourir."}}
+
 #v-livre{padding-top:0}
 .cast a.chipa{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 13px;font-size:13.5px;text-decoration:none;color:var(--soft)}
 .cast a.chipa:hover{border-color:var(--accent);color:var(--accent)}
@@ -580,7 +588,7 @@ const chapOf=id=>C.find(c=>c.id===id);
 
 /* ---------- sommaire, tiroir, suite de chapitres ---------- */
 $('#tocList').innerHTML=chapters.map(c=>`<li><a href="#${c.id}"><span class="num">${c.dataset.num}</span><span class="tt">${c.dataset.title}</span><span class="pp">${c.dataset.period}</span></a></li>`).join('');
-$('#drawer').innerHTML='<div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#registre">Registre des preuves<small>Le vrai, le probable, le supposé</small></a><a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#transmettre">Pour ceux qui viendront<small>Transmettre et compléter</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/arbre/portraits">Les portraits<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
+$('#drawer').innerHTML='<button class="dx" type="button" aria-label="Fermer le sommaire">Fermer ✕</button><div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#registre">Registre des preuves<small>Le vrai, le probable, le supposé</small></a><a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#transmettre">Pour ceux qui viendront<small>Transmettre et compléter</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/arbre/portraits">Les portraits<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
 chapters.forEach((c,i)=>{const n=document.createElement('div');n.className='next';
   n.innerHTML=(i?`<a href="#${chapters[i-1].id}">← ${chapters[i-1].dataset.title}</a>`:'')+(i<chapters.length-1?`<a class="fwd" href="#${chapters[i+1].id}">${chapters[i+1].dataset.title} →</a>`:`<a class="fwd" href="#/arbre">L'arbre de la famille →</a>`);c.appendChild(n);
   const ids=[...new Set(Array.from(c.querySelectorAll('.p')).map(b=>b.dataset.p))];
@@ -704,7 +712,7 @@ function onScroll(){const hh=document.documentElement;
   $$('#drawer a').forEach(a=>a.classList.toggle('cur',!!c&&a.getAttribute('href')==='#'+c.id));}
 addEventListener('scroll',onScroll,{passive:true});
 $('#menu').onclick=e=>{e.stopPropagation();$('#drawer').classList.toggle('on');};
-$('#drawer').onclick=e=>{if(e.target.closest('a'))$('#drawer').classList.remove('on');};
+$('#drawer').onclick=e=>{if(e.target.closest('a,.dx'))$('#drawer').classList.remove('on');};
 document.addEventListener('click',e=>{if(!e.target.closest('#drawer,#menu'))$('#drawer').classList.remove('on');});
 
 /* ---------- réglages de lecture ---------- */
