@@ -188,11 +188,14 @@ footer.end{text-align:center;padding:40px 22px 60px;color:var(--faint);font-size
 <button type="submit" id="go">Entrer</button><div class="err" id="er"></div></form></div>
 <div id="site" hidden></div>
 <script>
-const META={"salt": "JZcjrlzLpUSwvvTM5pgW1A==", "iter": 310000};
+const META={"iter": 310000, "keys": [{"s": "070gbPqgnpsGEik9n43FmQ==", "w": "Qu3JiWlS5/nsY7YLX1N8fPRQvD8QYQ+EUaTgcT5nS9dREaagDR/K+FZazzAXhTOIO6kGoMAL9azdKP8v"}, {"s": "FRuXYaaM9bksvi9s5UmTaA==", "w": "uNN1r4QCdSHUUJaeprTdcU/YkxUYEk/m/l7WsijevV7Z5QcqBvPrUQEzq8d9+YVgroWZbvOP5VYQI/s5"}]};
 let KEY=null; const blobs={};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store={get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},clear(){try{sessionStorage.removeItem('sk');localStorage.removeItem('sk')}catch(e){}}};
-async function derive(u,c){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim()+'\n'+c.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(META.salt),iterations:META.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);}
+async function derive(u,c){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim()+'\n'+c.trim()),'PBKDF2',false,['deriveKey']);
+  for(const k of META.keys){try{const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(k.s),iterations:META.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);const w=b64(k.w);
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},kek,w.slice(12));return crypto.subtle.importKey('raw',raw,'AES-GCM',true,['decrypt']);}catch(e){}}
+  throw new Error('bad');}
 async function dec(buf){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12));}
 const ENC_MIME={};
 function img(id){if(!blobs[id])blobs[id]=fetch('c/'+id+'.bin').then(r=>r.arrayBuffer()).then(dec).then(p=>URL.createObjectURL(new Blob([p],{type:ENC_MIME[id]||'image/jpeg'})));return blobs[id];}
