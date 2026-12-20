@@ -519,6 +519,19 @@ figure.maps{max-width:min(980px,100%)}
  .lignee ol{flex-wrap:wrap;width:auto}
 }
 
+.sd.hyp{background:transparent;border:1.5px dashed var(--faint);width:.6em;height:.6em}
+.lignee .lk.l-hyp{border-top:2px dotted var(--faint)}
+.registre .regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin:10px 0 30px}
+.registre .rg{background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:16px 20px}
+.registre .rg.acte{border-top:3px solid var(--acte)}.registre .rg.prob{border-top:3px solid var(--prob)}.registre .rg.hyp{border-top:3px dashed var(--faint)}.registre .rg.gene{border-top:3px solid var(--gene)}
+.registre h3{font-family:var(--display);font-size:23px;margin:0 0 8px}
+.registre ul{padding-left:18px;margin:0}.registre li{font-size:15.5px;line-height:1.5;margin:0 0 8px}
+.registre li i{color:var(--soft)}
+.reg{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper)}
+.reg th,.reg td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.reg td:first-child{white-space:nowrap;color:var(--accent);font-weight:600}
+@media print{.registre{break-before:page}}
+
 #v-livre{padding-top:0}
 .cast a.chipa{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 13px;font-size:13.5px;text-decoration:none;color:var(--soft)}
 .cast a.chipa:hover{border-color:var(--accent);color:var(--accent)}
@@ -567,7 +580,7 @@ const chapOf=id=>C.find(c=>c.id===id);
 
 /* ---------- sommaire, tiroir, suite de chapitres ---------- */
 $('#tocList').innerHTML=chapters.map(c=>`<li><a href="#${c.id}"><span class="num">${c.dataset.num}</span><span class="tt">${c.dataset.title}</span><span class="pp">${c.dataset.period}</span></a></li>`).join('');
-$('#drawer').innerHTML='<div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#transmettre">Pour ceux qui viendront<small>Transmettre et compléter</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/arbre/portraits">Les portraits<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
+$('#drawer').innerHTML='<div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#registre">Registre des preuves<small>Le vrai, le probable, le supposé</small></a><a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#transmettre">Pour ceux qui viendront<small>Transmettre et compléter</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/arbre/portraits">Les portraits<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
 chapters.forEach((c,i)=>{const n=document.createElement('div');n.className='next';
   n.innerHTML=(i?`<a href="#${chapters[i-1].id}">← ${chapters[i-1].dataset.title}</a>`:'')+(i<chapters.length-1?`<a class="fwd" href="#${chapters[i+1].id}">${chapters[i+1].dataset.title} →</a>`:`<a class="fwd" href="#/arbre">L'arbre de la famille →</a>`);c.appendChild(n);
   const ids=[...new Set(Array.from(c.querySelectorAll('.p')).map(b=>b.dataset.p))];
@@ -657,7 +670,7 @@ function showDoc(k){const d=DK[k];if(!d){go('#/archives');return;}const ch=chapO
   ${d.p.length?`<div class="dlinks"><span class="lab">Personnes citées</span>${d.p.map(x=>`<button data-p="${x}">${esc(P[x].n)}</button>`).join('')}</div>`:''}
   <div class="strip">${d.ph.map((p,j)=>`<button data-doc="${d.k}" data-i="${j}" aria-label="Agrandir la photo ${j+1}"><img data-enc="${p[1]}" src="${BLANK}" alt="${esc(d.t)}, photo ${j+1}"><span>${j+1}</span></button>`).join('')}</div>
   <div class="dbody">${d.b}</div>
-  <p class="cite">Pour citer cette pièce : Archives de la famille Sanderet de Valonne, ${d.k==='boite'?'boîte « Anciens titres, parchemins et lettres de noblesse »':'boîte « Anciens titres, parchemins et lettres de noblesse » et partie ancienne du coffre'}, « ${esc(d.t)} », ${esc(d.a)}. Photographies et transcription, novembre–décembre 2026.</p>
+  <p class="cite"><b>Référence :</b> SV-${d.k} · photographies originales : ${d.o.map(esc).join(', ')}<br>Pour citer cette pièce : Archives de la famille Sanderet de Valonne, ${d.k==='boite'?'boîte « Anciens titres, parchemins et lettres de noblesse »':'boîte « Anciens titres, parchemins et lettres de noblesse » et partie ancienne du coffre'}, « ${esc(d.t)} », ${esc(d.a)}. Photographies et transcription, novembre–décembre 2026, référence SV-${d.k}.</p>
   <div class="dnav">${prev?`<a href="#/doc/${prev.k}">← ${esc(prev.a.split(',')[0])}<br>${esc(prev.t)}</a>`:''}${next?`<a class="fwd" href="#/doc/${next.k}">${esc(next.a.split(',')[0])} →<br>${esc(next.t)}</a>`:''}</div>`;
   hydrate($('#docv'));}
 
