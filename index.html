@@ -433,6 +433,92 @@ details.papiers p{margin:8px 0 0}
 .drawer .set{font-size:14.5px;color:var(--soft);padding:0 0 12px;border-bottom:1px solid var(--rule)}
 .drawer .set input{margin-right:8px}
 
+/* ===== deuxième édition ===== */
+.sd{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin:0 .12em 0 .22em;vertical-align:.32em;background:var(--faint);text-decoration:none;cursor:help}
+a.sd{cursor:pointer}
+.sd.acte{background:var(--acte)}.sd.prob{background:transparent;border:1.5px solid var(--prob);width:.55em;height:.55em}.sd.gene{background:var(--gene)}.sd.lit{background:#6b4a2b}.sd.web{background:#3f5f7f}
+a.sd:hover{transform:scale(1.5)}
+html.nosrc .prose .sd{display:none}
+.note .sd{margin-left:0}
+aside.echo{max-width:var(--measure);margin:1.6em auto}
+aside.echo a{display:block;text-decoration:none;color:var(--soft);border-left:2px solid var(--accent2);padding:6px 0 6px 16px;font-size:15.5px;line-height:1.5;font-style:italic}
+aside.echo a:hover{color:var(--ink)}
+aside.echo .en{display:block;font-style:normal;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+aside.echo .eg{font-style:normal;color:var(--accent);white-space:nowrap}
+figure.maps{max-width:min(980px,100%)}
+.maptabs{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.maptabs button{display:inline-block;width:auto;border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--soft)}
+.maptabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mapsvg{width:100%;height:auto;display:block;background:var(--paper2);border-radius:4px}
+.mapsvg .pl circle{fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.mapsvg .pl.o circle{fill:var(--faint)}
+.mapsvg .pl:hover circle{r:8}
+.mapsvg .n{font-family:var(--display);font-weight:600;font-size:17px;fill:var(--ink)}
+.mapsvg .t{font-family:var(--body);font-size:11.5px;fill:var(--soft)}
+.mapsvg .riv{font-family:var(--display);font-style:italic;font-size:15px;fill:#6f8fa8}
+.mapsvg.fr{max-width:640px;margin:0 auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.pgrid a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:5px;padding:12px 14px;background:var(--paper)}
+.pgrid a:hover{border-color:var(--accent)}
+.pgrid b{display:block;font-family:var(--display);font-size:19px;line-height:1.15}
+.pgrid em{display:block;font-size:13px;color:var(--accent)}
+.pgrid small{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.phead{margin:6px 0 24px}
+.phead .kicker{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.phead h2{font-family:var(--display);font-weight:600;font-size:clamp(36px,5.5vw,58px);line-height:1.05;margin:.1em 0 .1em}
+.phead .pe{font-family:var(--display);font-style:italic;font-size:22px;color:var(--soft)}
+.phead .pdts{color:var(--accent);margin-top:6px}.phead .pm{color:var(--soft);font-style:italic;font-size:16px}
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+@media (max-width:860px){.pcols{grid-template-columns:1fr}}
+.pmain{max-width:40em}
+.pmain .plead{font-size:19px;line-height:1.65}
+.pmain section{margin:26px 0}
+.pmain h3{font-family:var(--display);font-size:25px;margin:0 0 6px;color:var(--accent)}
+.pmain p{margin:0 0 10px;line-height:1.65}
+.pmain .ig{font-style:italic;color:var(--soft)}
+.pmain .rel{font-size:15.5px;line-height:1.6}
+.pmain .rel b{font-size:12.5px;letter-spacing:.06em;color:var(--soft)}
+.pmain .rel button{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.pmain .tag{font-size:11.5px;color:var(--faint);margin-left:4px}
+.ptl{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+.ptl li{padding:4px 0 6px 16px;position:relative;line-height:1.45}
+.ptl li::before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--accent2)}
+.ptl .y{display:inline-block;min-width:3.2em;font-weight:600;color:var(--accent)}
+.ptl a{color:var(--ink)}.ptl .dd{color:var(--faint);font-size:13px}
+.pside h4{margin:0 0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.pside .links a{display:block;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:15.5px}
+.pside .links small{display:block;color:var(--faint);font-size:12.5px}
+.pside .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.pside .thumbs a{text-decoration:none;color:var(--soft);font-size:12px;line-height:1.3}
+.pside .thumbs img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:3px}
+.pside .srcs{font-size:13px;color:var(--faint);margin-top:14px}
+.pside .tree-btn,.pd .tree-btn{margin-top:16px;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14.5px;text-decoration:none;display:inline-block}
+.pd a.tree-btn.port{background:var(--accent);color:var(--paper)}
+.transm .two h3{margin-top:18px}
+.transm .exp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.transm .exp button,.contrib>button{border:1px solid var(--accent);background:var(--paper);color:var(--accent);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer}
+.transm .exp button:hover{background:var(--accent);color:var(--paper)}
+.transm .small{font-size:14px;color:var(--soft)}
+.contrib{display:grid;gap:10px}
+.contrib label{display:grid;gap:4px;font-size:14.5px;color:var(--soft)}
+.contrib input,.contrib select,.contrib textarea{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)}
+.contrib>button{justify-self:start}
+.transm .rules{columns:2 300px;column-gap:30px}
+.transm .eds{font-size:15.5px}
+@media print{
+ @page{margin:18mm 16mm}
+ body{font-size:11.5pt;background:#fff;color:#000}
+ .bar,.drawer,.pd,.lb,.gpop,.cover .gos,.cover .scroll,.toc .three,.next,.cast,.maptabs,.exp,.contrib,.end,aside.echo,.sd,#v-arbre,#v-archives,#v-doc,#v-p{display:none!important}
+ .cover{min-height:auto;color:#000;padding:30mm 0}.cover .bg{display:none}.cover::after{display:none}
+ .chapter{break-before:page;border:0;padding:0}
+ figure img{max-height:110mm!important;box-shadow:none}
+ figure.pair img{aspect-ratio:auto}
+ .mapp[hidden]{display:block!important}
+ details.papiers{display:block}
+ a.dl{color:#000;text-decoration:none}
+ .lignee ol{flex-wrap:wrap;width:auto}
+}
+
 #v-livre{padding-top:0}
 .cast a.chipa{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 13px;font-size:13.5px;text-decoration:none;color:var(--soft)}
 .cast a.chipa:hover{border-color:var(--accent);color:var(--accent)}
@@ -481,7 +567,7 @@ const chapOf=id=>C.find(c=>c.id===id);
 
 /* ---------- sommaire, tiroir, suite de chapitres ---------- */
 $('#tocList').innerHTML=chapters.map(c=>`<li><a href="#${c.id}"><span class="num">${c.dataset.num}</span><span class="tt">${c.dataset.title}</span><span class="pp">${c.dataset.period}</span></a></li>`).join('');
-$('#drawer').innerHTML='<div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
+$('#drawer').innerHTML='<div class="set"><label><input type="checkbox" id="srcT" checked> Afficher les sources dans le texte</label></div><a href="#sommaire">Sommaire<small>Le livre</small></a><a href="#lignee">La lignée du nom<small>En un coup d\'œil</small></a>'+chapters.map(c=>`<a href="#${c.id}">${c.dataset.num}. ${c.dataset.title}<small>${c.dataset.period}</small></a>`).join('')+`<a href="#chronologie">Chronologie<small>Les pièces et l'histoire</small></a><a href="#lexique">Lexique<small>Les mots anciens</small></a><a href="#transmettre">Pour ceux qui viendront<small>Transmettre et compléter</small></a><a href="#sources">Sources et méthode<small>Le livre</small></a><a href="#/arbre">L'arbre de la famille<small>La généalogie</small></a><a href="#/arbre/portraits">Les portraits<small>La généalogie</small></a><a href="#/archives">La bibliothèque<small>Les archives</small></a>`;
 chapters.forEach((c,i)=>{const n=document.createElement('div');n.className='next';
   n.innerHTML=(i?`<a href="#${chapters[i-1].id}">← ${chapters[i-1].dataset.title}</a>`:'')+(i<chapters.length-1?`<a class="fwd" href="#${chapters[i+1].id}">${chapters[i+1].dataset.title} →</a>`:`<a class="fwd" href="#/arbre">L'arbre de la famille →</a>`);c.appendChild(n);
   const ids=[...new Set(Array.from(c.querySelectorAll('.p')).map(b=>b.dataset.p))];
@@ -522,6 +608,7 @@ function openP(id){const p=P[id];if(!p)return;
   if(p.ch.length)h+='<h4>Dans le livre</h4><div class="links">'+p.ch.map(c=>{const x=chapOf(c);return x?`<a href="#${c}">${x.num}. ${esc(x.t)}<small>${esc(x.per)}</small></a>`:''}).join('')+'</div>';
   if(docs.length)h+='<h4>Dans les archives</h4><div class="thumbs">'+docs.map(d=>`<a href="#/doc/${d.k}"><img data-enc="${d.ph[0][1]}" src="${BLANK}" alt="">${esc(d.a.split(',')[0])}<br>${esc(d.t)}</a>`).join('')+'</div>';
   if(p.src)h+=`<div class="srcs">Sources : ${esc(p.src)}</div>`;
+  if(DATA.PT[id])h+=`<a class="tree-btn port" href="#/p/${id}">Lire son portrait →</a> `;
   h+=`<button class="tree-btn" data-tree="${id}">Voir dans l'arbre</button>`;
   $('#pdIn').innerHTML=h;hydrate($('#pdIn'));pd.classList.add('on');pd.scrollTop=0;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&!b.closest('a')){e.preventDefault();openP(b.dataset.p);return;}
@@ -575,17 +662,19 @@ function showDoc(k){const d=DK[k];if(!d){go('#/archives');return;}const ch=chapO
   hydrate($('#docv'));}
 
 /* ---------- navigation entre les vues ---------- */
-const views={livre:$('#v-livre'),arbre:$('#v-arbre'),archives:$('#v-archives'),doc:$('#v-doc')};let cur='livre',bookY=0;
+const views={livre:$('#v-livre'),arbre:$('#v-arbre'),archives:$('#v-archives'),doc:$('#v-doc'),p:$('#v-p')};let cur='livre',bookY=0;
 function jump(t){const H=document.documentElement;H.classList.remove('smooth');let n=0,last=null,stop=false;const cancel=()=>{stop=true;};addEventListener('wheel',cancel,{once:true,passive:true});addEventListener('touchstart',cancel,{once:true,passive:true});
   const f=()=>{if(stop){H.classList.add('smooth');return;}t.scrollIntoView({block:'start',behavior:'instant'});const y=Math.round(t.getBoundingClientRect().top);if((y===last&&n>3)||++n>25){H.classList.add('smooth');return;}last=y;setTimeout(f,120);};f();}
 function go(h){if(location.hash===h)route();else location.hash=h;}
 function route(){const h=location.hash;let v='livre';
-  if(h.startsWith('#/arbre'))v='arbre';else if(h.startsWith('#/archives'))v='archives';else if(h.startsWith('#/doc/'))v='doc';
+  if(h.startsWith('#/arbre'))v='arbre';else if(h.startsWith('#/archives'))v='archives';else if(h.startsWith('#/doc/'))v='doc';else if(h.startsWith('#/p/'))v='p';
   if(cur==='livre'&&v!=='livre')bookY=scrollY;
   for(const k in views)views[k].hidden=k!==v;$('.end').hidden=false;
-  const act=v==='doc'?'archives':v;$$('#bar .nav a').forEach(a=>{if(a.dataset.v===act)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const act=v==='doc'?'archives':v==='p'?'arbre':v;$$('#bar .nav a').forEach(a=>{if(a.dataset.v===act)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   const prevV=cur;cur=v;
   if(v==='doc'){showDoc(decodeURIComponent(h.slice(6)));scrollTo(0,0);}
+  else if(v==='p'){showPerson(h.slice(4));scrollTo(0,0);}
+  else if(h==='#/arbre/portraits'){setTimeout(()=>$('#pgrid').scrollIntoView(),30);}
   else if(v!=='livre'){scrollTo(0,0);if(v==='arbre'){setTimeout(()=>{if(tb.scrollLeft===0){const r=$('#treezoom .root .card');if(r){const a=r.getBoundingClientRect(),B=tb.getBoundingClientRect();tb.scrollLeft+=a.left-B.left-B.width/2+a.width/2;}}},30);}}
   else{const id=h.slice(1);const t=id&&document.getElementById(id);if(t)jump(t);else if(prevV!=='livre')scrollTo(0,bookY);}
   onScroll();}
@@ -594,7 +683,7 @@ addEventListener('hashchange',()=>{document.querySelectorAll('.gpop').forEach(x=
 /* ---------- barre, progression, chapitre courant ---------- */
 const bar=$('#bar'),prog=$('#prog');
 function onScroll(){const hh=document.documentElement;
-  if(cur!=='livre'){bar.classList.add('on');prog.style.width='0';$('#barCh').textContent=cur==='arbre'?'La généalogie':cur==='archives'?'La bibliothèque':'Une pièce des archives';return;}
+  if(cur!=='livre'){bar.classList.add('on');prog.style.width='0';$('#barCh').textContent=cur==='p'?'Portrait':cur==='arbre'?'La généalogie':cur==='archives'?'La bibliothèque':'Une pièce des archives';return;}
   bar.classList.toggle('on',hh.scrollTop>innerHeight*.7);
   prog.style.width=(hh.scrollTop/(hh.scrollHeight-hh.clientHeight)*100)+'%';
   let c=null;chapters.forEach(x=>{if(x.getBoundingClientRect().top<120)c=x;});
@@ -623,6 +712,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(b){cons
 function treeMode(list){$('#treebox').hidden=list;$('#olist').hidden=!list;$('#vTree').setAttribute('aria-pressed',!list);$('#vList').setAttribute('aria-pressed',list);$('.zt').hidden=list;$('.hint').hidden=list;}
 $('#vTree').onclick=()=>treeMode(false);$('#vList').onclick=()=>treeMode(true);treeMode(innerWidth<700);
 $('#ged').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([DATA.GED],{type:'text/plain;charset=utf-8'}));a.download='famille-sanderet-de-valonne.ged';document.body.appendChild(a);a.click();a.remove();};
+/* ---------- carte ---------- */
+$$('.maptabs button').forEach(b=>b.onclick=()=>{const f=b.closest('figure');f.querySelectorAll('.maptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelectorAll('.mapp').forEach((m,i)=>m.hidden=i!=b.dataset.m);});
+/* ---------- portraits ---------- */
+const PTid=Object.keys(DATA.PT);
+$('#pgrid').innerHTML=PTid.map(id=>`<a href="#/p/${id}"><b>${esc(P[id].n)}</b><em>${esc(P[id].e||'')}</em><small>${esc(P[id].d)}</small></a>`).join('');
+function showPerson(id){const p=P[id];if(!p){go('#/arbre');return;}const T=DATA.PT[id]||{};
+  const par=p.par.filter(x=>P[x]),sp=p.sp.filter(x=>P[x]);const kids=[...new Set([...kidsOf(id),...sp.flatMap(kidsOf)])];const sib=par.length?[...new Set(par.flatMap(kidsOf))].filter(x=>x!==id):[];
+  const docs=D.filter(d=>d.p.includes(id));
+  const ev=[...(T.ev||[]).map(e=>({y:e[0],h:esc(e[1])})),...docs.map(d=>({y:d.y,h:`<a href="#/doc/${d.k}">${esc(d.t)}</a> <span class="dd">${esc(d.a)}</span>`}))].sort((a,b)=>a.y-b.y);
+  const sec=(t,c)=>c?`<section><h3>${t}</h3>${c}</section>`:'';
+  let h=`<a class="dback" href="#/arbre">← L'arbre</a><header class="phead"><div class="kicker">${esc(p.fam)}</div><h2>${esc(p.n)}</h2>${p.e?`<div class="pe">« ${esc(p.e)} »</div>`:''}<div class="pdts">${esc(p.d)}</div>${p.m?`<div class="pm">${esc(p.m)}</div>`:''}</header><div class="pcols"><div class="pmain">`;
+  if(!DATA.PT[id])h+=`<p class="plead">${p.bio||esc(p.r)}</p>`;else h+=`<p class="plead">${p.bio||esc(p.r)}</p>`;
+  h+=sec('Son époque',T.ep?`<p>${esc(T.ep)}</p>`:'')+sec('Ses lieux',T.li?`<p>${esc(T.li)}</p>`:'')+sec('Son rôle',T.ro?`<p>${esc(T.ro)}</p>`:'');
+  h+=sec('Sa famille',(T.al?`<p>${esc(T.al)}</p>`:'')+`<div class="rel">`+(par.length?`<div><b>PARENTS</b> ${par.map(pbtn).join(' et ')}<span class="tag">(${LKN[p.pl]||''})</span></div>`:'')+(sp.length?`<div><b>CONJOINT</b> ${sp.map(pbtn).join(', ')}</div>`:'')+(sib.length?`<div><b>FRÈRES ET SŒURS</b> ${sib.map(pbtn).join(', ')}</div>`:'')+(kids.length?`<div><b>ENFANTS</b> ${kids.map(pbtn).join(', ')}</div>`:'')+`</div>`);
+  if(ev.length)h+=sec("Sa vie, d'après les papiers",`<ol class="ptl">${ev.map(e=>`<li><span class="y">${e.y}</span>${e.h}</li>`).join('')}</ol>`);
+  h+=sec('Ce que son parcours révèle',T.se?`<p>${esc(T.se)}</p>`:'')+sec("Ce que l'on ne sait pas",T.ig?`<p class="ig">${esc(T.ig)}</p>`:'');
+  h+=`</div><aside class="pside">`;
+  if(p.ch.length)h+='<h4>Dans le livre</h4><div class="links">'+p.ch.map(c=>{const x=chapOf(c);return x?`<a href="#${c}">${x.num}. ${esc(x.t)}<small>${esc(x.per)}</small></a>`:''}).join('')+'</div>';
+  if(docs.length)h+='<h4>Les pièces</h4><div class="thumbs">'+docs.map(d=>`<a href="#/doc/${d.k}"><img data-enc="${d.ph[0][1]}" src="${BLANK}" alt="">${esc(d.a.split(',')[0])}<br>${esc(d.t)}</a>`).join('')+'</div>';
+  if(p.src)h+=`<div class="srcs">Sources : ${esc(p.src)}</div>`;
+  h+=`<button class="tree-btn" data-tree="${id}">Voir dans l'arbre</button></aside></div>`;
+  $('#pv').innerHTML=h;hydrate($('#pv'));}
+/* ---------- exports et impression ---------- */
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.preventDefault();const t=b.dataset.exp;
+  if(t==='txt')dl('les-sanderet-recit.txt',DATA.BTXT);else if(t==='tr')dl('les-sanderet-transcriptions.txt',DATA.TTXT);else if(t==='ged')dl('famille-sanderet-de-valonne.ged',DATA.GED);
+  else if(t==='print'){if(cur!=='livre')go('#sommaire');$$('details.papiers').forEach(d=>d.open=true);$$('#v-livre img[data-enc]').forEach(paint);setTimeout(()=>print(),1500);}});
+/* ---------- contribution ---------- */
+$('#cpour').innerHTML='<option value="">— choisir —</option>'+Object.keys(P).sort((a,b)=>P[a].n.localeCompare(P[b].n,'fr')).map(id=>`<option>${esc(P[id].n)}</option>`).join('')+'<option>Une autre personne</option>';
+$('#contrib').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const txt=`Pour le livre « Les Sanderet »\n\nDe : ${f.get('qui')}\nAu sujet de : ${f.get('pour')||'—'}\nDate : ${new Date().toLocaleDateString('fr-FR')}\n\n${f.get('quoi')}\n\nSource : ${f.get('src')||'non précisée'}\n`;
+  const o=$('#cout');o.hidden=false;o.querySelector('textarea').value=txt;};
+$('#ccopy').onclick=()=>{const t=$('#cout textarea');t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}$('#ccopy').textContent='Copié';};
+$('#cshare').onclick=()=>{const t=$('#cout textarea').value;if(navigator.share)navigator.share({title:'Pour le livre « Les Sanderet »',text:t}).catch(()=>{});else{location.href='mailto:?subject='+encodeURIComponent('Pour le livre « Les Sanderet »')+'&body='+encodeURIComponent(t);}};
 route();
 }
 </script>
